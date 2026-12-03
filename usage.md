@@ -157,6 +157,24 @@ For an entry section (Blog, Projects, Gear), editing its page `.md` file only ch
 
 ---
 
+## Moving a Post Between Sections (Redirects)
+
+When you move an entry from one section to another (for example, moving a file from `_blog/` to `_projects/`), its URL changes (e.g. `/blog/compaq/` becomes `/projects/compaq/`). To keep old links working without duplicating the post, add the old and new paths to `_data/redirects.json`:
+
+```json
+[
+  {
+    "from": "/blog/compaq/",
+    "to": "/projects/compaq/"
+  }
+]
+```
+
+* Keep the leading and trailing `/` on both `from` and `to`.
+* `redirects.html` automatically turns every entry in `_data/redirects.json` into a forwarding page while keeping the old address out of `/blog/`, `/projects/`, `/feed.xml`, and `/sitemap.xml`.
+
+---
+
 ## Replacing Menu Stand-in Entries
 
 The interactive menu items on the home screen are configured in `_data/menu.json`.
